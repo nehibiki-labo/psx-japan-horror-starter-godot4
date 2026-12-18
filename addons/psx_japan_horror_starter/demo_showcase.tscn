@@ -1,0 +1,99 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="PackedScene" path="res://addons/psx_japan_horror_starter/models/Machine_Vending_Outdoor.glb" id="1_Machine_Vending_Outdoor"]
+[ext_resource type="PackedScene" path="res://addons/psx_japan_horror_starter/models/Prop_CRT_SecurityMonitor.glb" id="2_Prop_CRT_SecurityMonitor"]
+[ext_resource type="PackedScene" path="res://addons/psx_japan_horror_starter/models/Prop_POS_Register.glb" id="3_Prop_POS_Register"]
+[ext_resource type="PackedScene" path="res://addons/psx_japan_horror_starter/models/Prop_WallClock_3AM.glb" id="4_Prop_WallClock_3AM"]
+[ext_resource type="PackedScene" path="res://addons/psx_japan_horror_starter/models/Prop_Payphone.glb" id="5_Prop_Payphone"]
+[ext_resource type="PackedScene" path="res://addons/psx_japan_horror_starter/models/Prop_Platform_Bench.glb" id="6_Prop_Platform_Bench"]
+[ext_resource type="PackedScene" path="res://addons/psx_japan_horror_starter/models/Prop_Metro_Ticket_Gate.glb" id="7_Prop_Metro_Ticket_Gate"]
+[ext_resource type="PackedScene" path="res://addons/psx_japan_horror_starter/models/Room_CRT_TV_90s.glb" id="8_Room_CRT_TV_90s"]
+[ext_resource type="PackedScene" path="res://addons/psx_japan_horror_starter/models/Room_Kotatsu_Table.glb" id="9_Room_Kotatsu_Table"]
+[ext_resource type="PackedScene" path="res://addons/psx_japan_horror_starter/models/Karaoke_Mic_Stand.glb" id="10_Karaoke_Mic_Stand"]
+[ext_resource type="PackedScene" path="res://addons/psx_japan_horror_starter/models/Prop_Gas_Pump_Retro.glb" id="11_Prop_Gas_Pump_Retro"]
+[ext_resource type="PackedScene" path="res://addons/psx_japan_horror_starter/models/Lookout_Kerosene_Lantern.glb" id="12_Lookout_Kerosene_Lantern"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat_1"]
+sky_top_color = Color(0.03, 0.05, 0.1, 1)
+sky_horizon_color = Color(0.08, 0.11, 0.17, 1)
+ground_bottom_color = Color(0.02, 0.03, 0.05, 1)
+ground_horizon_color = Color(0.06, 0.08, 0.12, 1)
+
+[sub_resource type="Sky" id="Sky_1"]
+sky_material = SubResource("SkyMat_1")
+
+[sub_resource type="Environment" id="Env_1"]
+background_mode = 2
+sky = SubResource("Sky_1")
+ambient_light_source = 2
+ambient_light_color = Color(0.32, 0.38, 0.48, 1)
+ambient_light_energy = 0.9
+fog_enabled = true
+fog_light_color = Color(0.06, 0.09, 0.14, 1)
+fog_density = 0.025
+
+[sub_resource type="PlaneMesh" id="FloorMesh_1"]
+size = Vector2(20, 16)
+
+[node name="PSXJapanHorrorShowcase" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env_1")
+
+[node name="KeyLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866, -0.353, 0.353, 0, 0.707, 0.707, -0.5, -0.612, 0.612, 0, 6, 4)
+light_color = Color(0.95, 0.92, 0.85, 1)
+light_energy = 1.25
+shadow_enabled = true
+
+[node name="MoodLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 2.8, 1.5)
+light_color = Color(0.35, 0.9, 0.75, 1)
+light_energy = 1.4
+omni_range = 12.0
+
+[node name="Floor" type="MeshInstance3D" parent="."]
+mesh = SubResource("FloorMesh_1")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.88, 0.47, 0, -0.47, 0.88, 0, 4.2, 8.2)
+current = true
+fov = 55.0
+
+[node name="Props" type="Node3D" parent="."]
+
+[node name="Machine_Vending_Outdoor" parent="Props" instance=ExtResource("1_Machine_Vending_Outdoor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.90, 0, -2.60)
+
+[node name="Prop_CRT_SecurityMonitor" parent="Props" instance=ExtResource("2_Prop_CRT_SecurityMonitor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.30, 0, -2.60)
+
+[node name="Prop_POS_Register" parent="Props" instance=ExtResource("3_Prop_POS_Register")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.30, 0, -2.60)
+
+[node name="Prop_WallClock_3AM" parent="Props" instance=ExtResource("4_Prop_WallClock_3AM")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.90, 0, -2.60)
+
+[node name="Prop_Payphone" parent="Props" instance=ExtResource("5_Prop_Payphone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.90, 0, 0.00)
+
+[node name="Prop_Platform_Bench" parent="Props" instance=ExtResource("6_Prop_Platform_Bench")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.30, 0, 0.00)
+
+[node name="Prop_Metro_Ticket_Gate" parent="Props" instance=ExtResource("7_Prop_Metro_Ticket_Gate")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.30, 0, 0.00)
+
+[node name="Room_CRT_TV_90s" parent="Props" instance=ExtResource("8_Room_CRT_TV_90s")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.90, 0, 0.00)
+
+[node name="Room_Kotatsu_Table" parent="Props" instance=ExtResource("9_Room_Kotatsu_Table")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.90, 0, 2.60)
+
+[node name="Karaoke_Mic_Stand" parent="Props" instance=ExtResource("10_Karaoke_Mic_Stand")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.30, 0, 2.60)
+
+[node name="Prop_Gas_Pump_Retro" parent="Props" instance=ExtResource("11_Prop_Gas_Pump_Retro")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.30, 0, 2.60)
+
+[node name="Lookout_Kerosene_Lantern" parent="Props" instance=ExtResource("12_Lookout_Kerosene_Lantern")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.90, 0, 2.60)
