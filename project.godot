@@ -1,0 +1,14 @@
+config_version=5
+
+[application]
+
+config/name="PSX Late-Night Japan Horror Starter Pack"
+run/main_scene="res://addons/psx_japan_horror_starter/demo_showcase.tscn"
+config/features=PackedStringArray("4.2", "GL Compatibility")
+config/icon="res://icon.png"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/canvas_textures/default_texture_filter=0
